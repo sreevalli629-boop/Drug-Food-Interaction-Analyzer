@@ -94,7 +94,8 @@ def _safe_url_link(url: Optional[str], label: Optional[str] = None) -> str:
         return _safe(label or "—")
     u = str(url).strip()
     lbl = _safe(label or u)
-    return f'<link href="{escape(u, {"\"": "&quot;"})}" color="#0f766e"><u>{lbl}</u></link>'
+    escaped_u = escape(u, {'"': '&quot;'})
+    return f'<link href="{escaped_u}" color="#0f766e"><u>{lbl}</u></link>'
 
 
 def _make_styles() -> Dict[str, ParagraphStyle]:
